@@ -49,29 +49,32 @@ def secret_provider_control_actions(provider: SecretProvider) -> tuple[ControlAc
         name = inputs.get("name")
         version = inputs.get("version")
         if not isinstance(name, str) or not name.strip():
-            return ControlResult("Secret reference is invalid.", succeeded=False)
+            return ControlResult(summary="Secret reference is invalid.", succeeded=False)
         if version is not None and (not isinstance(version, str) or not version.strip()):
-            return ControlResult("Secret reference is invalid.", succeeded=False)
+            return ControlResult(summary="Secret reference is invalid.", succeeded=False)
 
         try:
             reference = SecretReference(name=name, version=version)
             value = await provider.resolve(reference)
         except SecretError as exc:
             return ControlResult(
-                f"Secret lookup failed ({exc.code}). Check provider configuration and permissions.",
+                summary=(
+                    f"Secret lookup failed ({exc.code}). Check provider configuration "
+                    "and permissions."
+                ),
                 succeeded=False,
             )
         except (TypeError, ValueError):
-            return ControlResult("Secret reference is invalid.", succeeded=False)
+            return ControlResult(summary="Secret reference is invalid.", succeeded=False)
         except Exception:
             return ControlResult(
-                "Secret lookup failed. Check the provider's redacted logs.", succeeded=False
+                summary="Secret lookup failed. Check the provider's redacted logs.", succeeded=False
             )
 
         provider_version = value.version
         del value
         return ControlResult(
-            "Secret access succeeded; the value was not displayed.",
+            summary="Secret access succeeded; the value was not displayed.",
             details=(f"Provider version: {provider_version}",),
         )
 
