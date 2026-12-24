@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Install the built wheel and source distribution into isolated targets and import the installed
+  package in CI.
+
 ## 0.1.0a1
 
 - Update the optional Core control integration to use keyword-based `ControlResult` construction,

@@ -16,9 +16,10 @@ Python 3.11–3.14 is the declared support range. Package builds and local tests
 ## Release readiness
 
 The README identifies this `0.1.0a1` package as an unpublished alpha review candidate. CI validates
-the Python 3.11–3.14 matrix, audits dependencies, and builds a wheel and source distribution, but
-there is no package-publishing job. These checks do not establish installation from built artifacts
-or release provenance.
+the Python 3.11–3.14 matrix, audits dependencies, builds a wheel and source distribution, and
+installs each archive into a separate temporary target without resolving dependencies before
+verifying imports. There is no package-publishing job, and these checks do not establish release
+provenance.
 
 Before a release:
 
