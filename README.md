@@ -15,14 +15,17 @@ The v1 contract has no cache, watch loop, mutation API, or implicit environment-
 ## Install
 
 ```bash
-python -m pip install orbit-secrets orbit-secrets-aws
+# Run from the Orbit workspace root after checking out these sibling repositories.
+python -m pip install -e ./orbit-secrets -e ./orbit-secrets-aws
 ```
 
 To expose a safe provider access check in the Orbit CLI control room, install the optional Core
 integration and add its action to an explicitly registered application plugin:
 
 ```bash
-python -m pip install 'orbit-secrets[control]' orbit-secrets-aws orbit-cli
+# Include Core and CLI paths when using the optional control integration.
+python -m pip install \
+  -e ./orbit-core -e ./orbit-cli -e './orbit-secrets[control]' -e ./orbit-secrets-aws
 ```
 
 ```python
