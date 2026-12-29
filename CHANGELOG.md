@@ -4,6 +4,7 @@
 
 - Install the built wheel and source distribution into isolated targets and import the installed
   package in CI.
+- Remove current publication-status wording from package guides.
 
 ## 0.1.0a1
 
