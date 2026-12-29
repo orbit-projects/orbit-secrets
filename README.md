@@ -98,4 +98,4 @@ mypy
 python -m build
 ```
 
-This package is an unpublished v0.1.0-alpha review candidate. It supports Python 3.11–3.14. No live provider or production deployment validation is implied. Licensed under Apache-2.0.
+This package is alpha and its API may change. It supports Python 3.11–3.14. No live provider or production deployment validation is implied. Licensed under Apache-2.0.
