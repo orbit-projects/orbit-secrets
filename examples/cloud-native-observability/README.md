@@ -6,11 +6,18 @@ immutable version only. The value is never placed in the response, logs, spans, 
 
 ## Local integration check
 
-From this directory, install the neighboring workspace packages in editable mode, along with the
-example's declared dependencies and test extra. Then run `pytest`. The integration test injects a
-fake secret provider and in-memory exporters, starts the real Core ASGI lifespan, sends a request,
-and checks provider cleanup, version-only output, trace/span correlation on logs, and trace-linked
-metric exemplars. It does not need cloud credentials or a telemetry collector.
+From this directory, install the example and its dependencies from the package sources configured
+for your application:
+
+```bash
+python -m pip install -e '.[dev]'
+python -m pytest
+```
+
+The local composition test injects a deterministic secret provider and in-memory exporters, starts
+the real Core ASGI lifespan, sends a request, and checks provider cleanup, version-only output,
+trace/span correlation on logs, and trace-linked metric exemplars. It does not need cloud credentials
+or a telemetry collector and does not establish that a cloud provider or remote collector works.
 
 ## Provider-backed deployment
 
