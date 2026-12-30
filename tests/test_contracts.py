@@ -30,9 +30,7 @@ def test_secret_reference_hides_resource_identifier_from_repr() -> None:
     assert "version-17" not in repr(reference)
 
 
-@pytest.mark.parametrize(
-    "name", ["", " name", "name\n", "name\u009f", "name\ud800", "x" * 2049]
-)
+@pytest.mark.parametrize("name", ["", " name", "name\n", "name\u009f", "name\ud800", "x" * 2049])
 def test_secret_reference_rejects_invalid_identifiers(name: str) -> None:
     with pytest.raises(ValidationError):
         SecretReference(name=name)
