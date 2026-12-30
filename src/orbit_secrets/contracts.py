@@ -31,8 +31,8 @@ def _safe_identifier(value: str, *, field_name: str, maximum: int) -> str:
     """Validate bounded provider identifiers without including values in errors."""
     if not value or len(value) > maximum or value != value.strip():
         raise ValueError(f"{field_name} must be non-empty trimmed text within its size limit.")
-    if any(ord(character) < 32 or ord(character) == 127 for character in value):
-        raise ValueError(f"{field_name} cannot contain control characters.")
+    if any(not character.isprintable() for character in value):
+        raise ValueError(f"{field_name} cannot contain non-printable characters.")
     return value
 
 

@@ -70,7 +70,7 @@ Values and references omit sensitive material from `repr`. Do not log resolved v
 
 ## Contract behavior
 
-`SecretProvider` exposes async `resolve`, `refresh`, and `aclose`. `SecretReference.name` and optional `version` are opaque bounded identifiers interpreted by the adapter. `SecretValue` stores at most 1 MiB of immutable bytes and a bounded immutable provider version. Decode text only with `reveal_text()`. Provider errors use stable safe categories and fixed messages; retryability is explicit and raw SDK exception text is discarded. Cancellation propagates.
+`SecretProvider` exposes async `resolve`, `refresh`, and `aclose`. `SecretReference.name` and optional `version` are bounded printable identifiers interpreted by the adapter. `SecretValue` stores at most 1 MiB of immutable bytes and a bounded immutable provider version. Decode text only with `reveal_text()`. Provider errors use stable safe categories and fixed messages; retryability is explicit and raw SDK exception text is discarded. Cancellation propagates.
 
 No secret values are persisted by this package. Adapters do not cache, retry beyond the provider SDK's explicitly bounded retry policy, or silently fall back to another identity.
 
