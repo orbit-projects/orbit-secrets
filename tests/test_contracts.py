@@ -30,7 +30,9 @@ def test_secret_reference_hides_resource_identifier_from_repr() -> None:
     assert "version-17" not in repr(reference)
 
 
-@pytest.mark.parametrize("name", ["", " name", "name\n", "x" * 2049])
+@pytest.mark.parametrize(
+    "name", ["", " name", "name\n", "name\u0085", "name\ud800", "x" * 2049]
+)
 def test_secret_reference_rejects_invalid_identifiers(name: str) -> None:
     with pytest.raises(ValidationError):
         SecretReference(name=name)
@@ -41,6 +43,11 @@ def test_secret_value_requires_explicit_reveal_and_hides_bytes() -> None:
     assert "sensitive-value" not in repr(value)
     assert value.reveal() == b"sensitive-value"
     assert value.reveal_text() == "sensitive-value"
+
+
+def test_secret_value_rejects_non_printable_version() -> None:
+    with pytest.raises(ValueError, match="non-printable"):
+        SecretValue(b"value", "version\u0085")
 
 
 def test_secret_value_bounds_bytes() -> None:
